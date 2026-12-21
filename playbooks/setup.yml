@@ -1,0 +1,7 @@
+---
+- name: Configure Ubuntu Server
+  hosts: managed
+  become: yes
+
+  roles:
+    - docker
