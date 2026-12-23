@@ -1,0 +1,16 @@
+---
+- name: Get Docker Container Information
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Get container details
+      community.docker.docker_host_info:
+        containers: true
+      register: docker_info
+
+    - name: Display container names and status
+      debug:
+        msg: "{{ item.Names }} - {{ item.Status }}"
+      loop: "{{ docker_info.containers }}"
