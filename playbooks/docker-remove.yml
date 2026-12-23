@@ -1,0 +1,11 @@
+---
+- name: Remove Docker Test Container
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Remove Nginx test container
+      community.docker.docker_container:
+        name: ansible-test-nginx
+        state: absent

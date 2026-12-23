@@ -1,0 +1,11 @@
+---
+- name: Start Docker Test Container
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Start Nginx test container
+      community.docker.docker_container:
+        name: ansible-test-nginx
+        state: started

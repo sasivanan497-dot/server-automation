@@ -1,0 +1,12 @@
+---
+- name: Restart Docker Test Container
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Restart Nginx test container
+      community.docker.docker_container:
+        name: ansible-test-nginx
+        state: started
+        restart: true
